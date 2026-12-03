@@ -80,7 +80,7 @@
   </ciManagement>
 
   <properties>
-    <sisuVersion>1.1.1</sisuVersion>
+    <sisuVersion>1.1.2</sisuVersion>
     <mavenVersion>3.9.16</mavenVersion>
     <wagon.api.version>3.5.3</wagon.api.version>
 
