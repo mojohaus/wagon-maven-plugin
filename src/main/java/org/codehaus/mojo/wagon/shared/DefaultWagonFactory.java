@@ -5,6 +5,7 @@ import javax.inject.Named;
 import javax.inject.Singleton;
 
 import java.util.List;
+import java.util.Locale;
 
 import org.apache.maven.settings.Proxy;
 import org.apache.maven.settings.Server;
@@ -114,7 +115,7 @@ public class DefaultWagonFactory implements WagonFactory {
         }
 
         try {
-            return container.lookup(Wagon.class, protocol.toLowerCase(java.util.Locale.ENGLISH));
+            return container.lookup(Wagon.class, protocol.toLowerCase(Locale.ENGLISH));
         } catch (ComponentLookupException e) {
             throw new UnsupportedProtocolException(
                     "Cannot find wagon which supports the requested protocol: " + protocol, e);

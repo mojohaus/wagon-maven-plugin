@@ -25,6 +25,7 @@ import java.util.List;
 import org.apache.maven.plugin.logging.Log;
 import org.apache.maven.wagon.Wagon;
 import org.apache.maven.wagon.WagonException;
+import org.codehaus.plexus.util.DirectoryScanner;
 import org.codehaus.plexus.util.StringUtils;
 
 public class WagonDirectoryScanner {
@@ -33,7 +34,7 @@ public class WagonDirectoryScanner {
      *
      * @see #addDefaultExcludes()
      */
-    public static final String[] DEFAULTEXCLUDES = org.codehaus.plexus.util.DirectoryScanner.DEFAULTEXCLUDES;
+    public static final String[] DEFAULTEXCLUDES = DirectoryScanner.DEFAULTEXCLUDES;
 
     /**
      * The wagon
