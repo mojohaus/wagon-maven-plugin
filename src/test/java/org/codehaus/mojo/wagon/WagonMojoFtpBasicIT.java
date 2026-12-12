@@ -1,8 +1,8 @@
 package org.codehaus.mojo.wagon;
 
-import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 
 import org.apache.ftpserver.ConnectionConfigFactory;
 import org.apache.ftpserver.FtpServer;
@@ -59,7 +59,7 @@ public class WagonMojoFtpBasicIT extends AbstractMavenIT {
         // the test project downloads this test's own class file from target/test-classes
         BaseUser user = new BaseUser();
         user.setName("anonymous");
-        user.setHomeDirectory(new File("target").getAbsolutePath());
+        user.setHomeDirectory(Paths.get("target").toAbsolutePath().toString());
         serverFactory.getUserManager().save(user);
 
         return serverFactory.createServer();

@@ -25,6 +25,7 @@ import javax.inject.Singleton;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 import org.apache.maven.plugin.logging.Log;
@@ -143,7 +144,7 @@ public class DefaultWagonDownload implements WagonDownload {
                 files.add(path);
             }
         }
-        Collections.sort(files);
+        files.sort(Comparator.naturalOrder());
 
         logger.info("Every include is an exact path, not scanning the remote file system.");
         return files;
