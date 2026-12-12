@@ -1,7 +1,7 @@
 package org.codehaus.mojo.wagon.shared;
 
-import java.io.File;
 import java.lang.reflect.Proxy;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -68,7 +68,7 @@ class DefaultWagonDownloadTest {
 
         assertEquals(Arrays.asList("b/two.txt", "one.txt"), fetched);
         assertTrue(listed.isEmpty(), "nothing is listed: " + listed);
-        assertTrue(new File(downloadDir.toFile(), "b").isDirectory(), "directories are created for the files");
+        assertTrue(Files.isDirectory(downloadDir.resolve("b")), "directories are created for the files");
     }
 
     @Test
