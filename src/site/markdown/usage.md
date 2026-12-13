@@ -54,7 +54,7 @@ The following contains a list of known limitations:
   scans the entire remote source tree.
 
 The following contains a couple of usage examples.
-Live examples are available in [Git](https://github.com/mojohaus/wagon-maven-plugin/tree/master/src/it)
+Live examples are available in [Git](https://github.com/mojohaus/wagon-maven-plugin/tree/master/src/site/resources/examples)
 
 Configuration example to upload
 -------------------------------

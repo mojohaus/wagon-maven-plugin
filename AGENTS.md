@@ -11,8 +11,8 @@ what the code and the POMs do not make obvious.
   (`DefaultWagonDownload`, `DefaultWagonUpload`, `DefaultWagonCopy`, `DefaultMavenRepoMerger`),
   which are exposed through `WagonFactory`.
 - The site is built from `src/site/markdown`; the goal pages come from the Javadoc of the mojos.
-- `src/it` is a set of example projects for manual runs, described in `src/it/readme.txt`. No
-  build runs them.
+- `src/site/resources/examples` is a set of example projects for manual runs, described in its
+  `README.md` and published with the site. No build runs them.
 
 ## Build gates
 
