@@ -41,5 +41,5 @@ Instructions on the basic usage of the Wagon Maven Plugin can be found [here](./
 
 ## Examples
 
-* Live examples are available in [Git](https://github.com/mojohaus/wagon-maven-plugin/tree/master/src/it)
+* Live examples are available in [Git](https://github.com/mojohaus/wagon-maven-plugin/tree/master/src/site/resources/examples)
 

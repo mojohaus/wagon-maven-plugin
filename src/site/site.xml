@@ -25,7 +25,7 @@
 
     </menu>
     <menu name="Examples">
-      <item name="Comprehensive" href="https://github.com/mojohaus/wagon-maven-plugin/tree/master/src/it" />
+      <item name="Comprehensive" href="https://github.com/mojohaus/wagon-maven-plugin/tree/master/src/site/resources/examples" />
     </menu>
   </body>
 </site>
