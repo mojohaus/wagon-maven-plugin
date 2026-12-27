@@ -1,8 +1,5 @@
 # Agent guide for wagon-maven-plugin
 
-This file is for automated agents and human contributors working on this repository. It records
-what the code and the POMs do not make obvious.
-
 ## Layout
 
 - One module in `org.codehaus.mojo.wagon` with nine goals: `download`, `download-single`, `upload`,
@@ -18,13 +15,15 @@ what the code and the POMs do not make obvious.
 
 - On a local build Spotless applies the formatting; it also reformats Markdown, so run
   `mvn spotless:apply` after editing the README or this file.
-- The parent, `mojo-parent`, sets `maven.compiler.release` to 8, so main code must use the Java 8
-  API.
+- Use the Java 8 API in main code (`mojo-parent` sets `maven.compiler.release` to 8).
 - The plugin compiles against the Maven 3.9.x line (`mavenVersion`) and declares a literal
   `<prerequisites><maven>`; keep the two apart, so raising `mavenVersion` does not raise the
   prerequisite.
 
 ## Tests
+
+For transfer fixes, identify the goal, provider and protocol. Verify the destination path and
+transferred content.
 
 - There are two JUnit 5 unit test classes in `src/test/java`, `DefaultMavenRepoMergerTest` and
   `DefaultWagonDownloadTest`, which maven-surefire-plugin runs in `test`. The rest are the `*IT`
@@ -62,14 +61,11 @@ what the code and the POMs do not make obvious.
 - `.github/workflows/maven.yml` calls the shared `maven-verify.yml` workflow in `mojohaus/.github`.
   Branches in this repository build under the push event, so look at the push run for a pull
   request from a same-repository branch.
-- Pull requests are squash- or rebase-merged; merge commits are disabled. Release Drafter builds
-  the release notes from the titles and labels, so the title should describe the change for a
-  user.
+- Squash or rebase only. Release Drafter uses PR titles and labels, so describe the change for users.
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the
-same pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - The goal pages are generated from the Javadoc of the mojos: describe each `@Parameter` with its
   default, its `property` name and, for a new one, `@since`. Keep the class Javadoc of a mojo
