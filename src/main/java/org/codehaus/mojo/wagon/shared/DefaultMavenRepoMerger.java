@@ -190,14 +190,10 @@ public class DefaultMavenRepoMerger implements MavenRepoMerger {
     }
 
     public static File createTempDirectory(String prefix) throws IOException {
-        File temp = File.createTempFile(prefix, Long.toString(System.nanoTime()));
-        if (!temp.delete()) {
-            throw new IOException("Could not delete temp file: " + temp.getAbsolutePath());
+        if (prefix.length() < 3) {
+            throw new IllegalArgumentException("Prefix must contain at least three characters");
         }
-        if (!temp.mkdir()) {
-            throw new IOException("Could not create temp directory: " + temp.getAbsolutePath());
-        }
-        return temp;
+        return Files.createTempDirectory(prefix).toFile();
     }
 
     static void deleteDirectory(final Path directory) throws IOException {
