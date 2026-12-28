@@ -82,7 +82,7 @@
   <properties>
     <sisuVersion>1.1.2</sisuVersion>
     <mavenVersion>3.9.16</mavenVersion>
-    <wagon.api.version>3.5.3</wagon.api.version>
+    <wagon.api.version>3.6.0</wagon.api.version>
 
     <!-- Test plugins -->
     <maven-executor.version>1.0.0</maven-executor.version>
