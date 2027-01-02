@@ -32,6 +32,8 @@ import org.apache.maven.plugin.logging.Log;
 import org.apache.maven.wagon.ResourceDoesNotExistException;
 import org.apache.maven.wagon.Wagon;
 import org.apache.maven.wagon.WagonException;
+import org.codehaus.plexus.util.MatchPattern;
+import org.codehaus.plexus.util.SelectorUtils;
 import org.codehaus.plexus.util.StringUtils;
 
 @Named("default")
@@ -136,9 +138,10 @@ public class DefaultWagonDownload implements WagonDownload {
             Collections.addAll(excludes, WagonDirectoryScanner.DEFAULTEXCLUDES);
         }
 
+        List<MatchPattern> excludePatterns = WagonDirectoryScanner.toMatchPatterns(excludes);
         List<String> files = new ArrayList<>();
         for (String path : paths) {
-            if (isExcluded(path, excludes, fileSet.isCaseSensitive())) {
+            if (excludePatterns.stream().anyMatch(exclude -> exclude.matchPath(path, fileSet.isCaseSensitive()))) {
                 logger.debug("Excluded: " + path);
             } else {
                 files.add(path);
@@ -150,24 +153,17 @@ public class DefaultWagonDownload implements WagonDownload {
         return files;
     }
 
-    private static boolean isExcluded(String path, List<String> excludes, boolean caseSensitive) {
-        for (String exclude : excludes) {
-            if (SelectorUtils.matchPath(exclude, path, caseSensitive)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     /**
      * Tells whether an include names one file below the directory of the file set instead of being a pattern: no
-     * {@code *} or {@code ?}, no trailing slash (a directory), and no backslash, leading slash or {@code .} and
-     * {@code ..} segments, which the scanner never reports and which could leave the download directory.
+     * {@code *}, {@code ?}, {@code %regex[...]} or {@code %ant[...]}, no trailing slash (a directory), and no backslash,
+     * leading slash or {@code .} and {@code ..} segments, which the scanner never reports and which could leave the download directory.
      */
     static boolean isExactPath(String include) {
         if (include.isEmpty()
                 || include.indexOf('*') >= 0
                 || include.indexOf('?') >= 0
+                || SelectorUtils.isRegexPrefixedPattern(include)
+                || SelectorUtils.isAntPrefixedPattern(include)
                 || include.indexOf('\\') >= 0
                 || include.startsWith("/")
                 || include.endsWith("/")) {

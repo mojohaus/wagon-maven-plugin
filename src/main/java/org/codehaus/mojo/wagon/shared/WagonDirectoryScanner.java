@@ -20,12 +20,14 @@ package org.codehaus.mojo.wagon.shared;
  */
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import org.apache.maven.plugin.logging.Log;
 import org.apache.maven.wagon.Wagon;
 import org.apache.maven.wagon.WagonException;
 import org.codehaus.plexus.util.DirectoryScanner;
+import org.codehaus.plexus.util.MatchPattern;
 import org.codehaus.plexus.util.StringUtils;
 
 public class WagonDirectoryScanner {
@@ -61,6 +63,10 @@ public class WagonDirectoryScanner {
      * The files which matched at least one include and at least one exclude and relative to directory
      */
     private List<String> filesIncluded = new ArrayList<>();
+
+    private List<MatchPattern> includePatterns;
+
+    private List<MatchPattern> excludePatterns;
 
     private Log logger;
 
@@ -121,8 +127,8 @@ public class WagonDirectoryScanner {
      *         otherwise.
      */
     private boolean isIncluded(String name) {
-        for (String include : includes) {
-            if (matchPath(include, name, isCaseSensitive)) {
+        for (MatchPattern include : includePatterns) {
+            if (include.matchPath(name, isCaseSensitive)) {
                 return true;
             }
         }
@@ -137,8 +143,8 @@ public class WagonDirectoryScanner {
      *         otherwise.
      */
     protected boolean isExcluded(String name) {
-        for (String exclude : excludes) {
-            if (matchPath(exclude, name, isCaseSensitive)) {
+        for (MatchPattern exclude : excludePatterns) {
+            if (exclude.matchPath(name, isCaseSensitive)) {
                 return true;
             }
         }
@@ -153,8 +159,8 @@ public class WagonDirectoryScanner {
      *         <code>false</code> otherwise.
      */
     protected boolean couldHoldIncluded(String name) {
-        for (String include : includes) {
-            if (matchPatternStart(include, name, isCaseSensitive)) {
+        for (MatchPattern include : includePatterns) {
+            if (include.matchPatternStart(name, isCaseSensitive)) {
                 return true;
             }
         }
@@ -162,30 +168,14 @@ public class WagonDirectoryScanner {
     }
 
     /**
-     * Tests whether or not a given path matches the start of a given pattern up to the first "**".
-     * <p>
-     * This is not a general purpose test and should only be used if you can live with false positives. For example,
-     * <code>pattern=**\a</code> and <code>str=b</code> will yield <code>true</code>.
-     *
-     * @param pattern The pattern to match against. Must not be <code>null</code>.
-     * @param str The path to match, as a String. Must not be <code>null</code>.
-     * @param isCaseSensitive Whether or not matching should be performed case sensitively.
-     * @return whether or not a given path matches the start of a given pattern up to the first "**".
+     * Parses patterns for remote paths, which use {@code /} on every platform.
      */
-    protected static boolean matchPatternStart(String pattern, String str, boolean isCaseSensitive) {
-        return SelectorUtils.matchPatternStart(pattern, str, isCaseSensitive);
-    }
-
-    /**
-     * Tests whether or not a given path matches a given pattern.
-     *
-     * @param pattern The pattern to match against. Must not be <code>null</code>.
-     * @param str The path to match, as a String. Must not be <code>null</code>.
-     * @param isCaseSensitive Whether or not matching should be performed case sensitively.
-     * @return <code>true</code> if the pattern matches against the string, or <code>false</code> otherwise.
-     */
-    private static boolean matchPath(String pattern, String str, boolean isCaseSensitive) {
-        return SelectorUtils.matchPath(pattern, str, isCaseSensitive);
+    static List<MatchPattern> toMatchPatterns(Iterable<String> patterns) {
+        List<MatchPattern> result = new ArrayList<>();
+        for (String pattern : patterns) {
+            result.add(MatchPattern.fromString(pattern, "/"));
+        }
+        return result;
     }
 
     public void scan() throws WagonException {
@@ -207,6 +197,8 @@ public class WagonDirectoryScanner {
             excludes = new String[0];
         }
 
+        includePatterns = toMatchPatterns(Arrays.asList(includes));
+        excludePatterns = toMatchPatterns(Arrays.asList(excludes));
         filesIncluded = new ArrayList<>();
 
         scandir(directory, "");
