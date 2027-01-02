@@ -104,6 +104,16 @@ class DefaultWagonDownloadTest {
     }
 
     @Test
+    void regexPatternsScan() throws Exception {
+        WagonFileSet fileSet = fileSet("", new String[] {"%regex[a|b]"}, new String[] {"%ant[b]"});
+
+        new DefaultWagonDownload().download(wagon(Arrays.asList("a", "b", "c"), null), fileSet, new SystemStreamLog());
+
+        assertEquals(Collections.singletonList("a"), fetched);
+        assertFalse(listed.isEmpty());
+    }
+
+    @Test
     void noIncludesScans() {
         assertNull(DefaultWagonDownload.getExactFileList(fileSet("", null, null), new SystemStreamLog()));
     }
